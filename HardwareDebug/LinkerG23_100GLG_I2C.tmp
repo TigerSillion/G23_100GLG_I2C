@@ -1,4 +1,4 @@
--MAKEUD="C:\A_sw_workspace\e2s_workspace\e2workspace_202307\G23_100GLG_I2C\HardwareDebug/G23_100GLG_I2C_l.ud" 
+-MAKEUD="C:\A_sw_workspace\e2s_workspace\e2workspace_202307\G23_100GLG_I2C\G23_100GLG_I2C\HardwareDebug/G23_100GLG_I2C_l.ud" 
 -device="C:/Users/a5140073/.eclipse/com.renesas.platform_1297214930/DebugComp/RL78/RL78/Common/DR7F100GLG.DVF" 
 -list="G23_100GLG_I2C.map" 
 -nooptimize 
