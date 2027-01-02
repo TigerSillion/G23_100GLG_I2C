@@ -8,7 +8,7 @@
 
 > 本文根据仓库中的实际源代码、配置和历史 MAP 文件整理；所有新图均为解释用原理图，不是实测波形。仓库没有可直接查明 EEPROM 确切型号、板卡接线和完整总线采集的记录。以下是可复现实验设计，而不是新的硬件验证报告。
 
-![IICA0, EEPROM and logic analyzer connections](docs/iica0-wiring.svg)
+![IICA0、EEPROM 与逻辑分析仪接线](docs/iica0-wiring-zh.svg)
 
 ## 1. 先把实验台搭对
 
@@ -79,7 +79,7 @@ for (i = 0; i < 10; i++)
 
 ## 4. 一轮实验，为什么只有两次 STOP？
 
-![EEPROM transaction with repeated START](docs/iica0-transaction.svg)
+![EEPROM 写入与重复起始随机读事务](docs/iica0-transaction-zh.svg)
 
 下面是**预期协议**，A 表示接收方 ACK，N 表示接收方 NACK，S/Sr/P 分别为 START、repeated START、STOP。每字节包含 8 位数据和第 9 个应答位。
 
@@ -111,7 +111,7 @@ for (i = 0; i < 10; i++)
 
 不要因为 `.scfg` 开启了 TX/RX/error callback 就认定这些生成回调在本工程执行。当前 ISR [绑定 INTIICA0、bank=RB3](src/smc_gen/Config_IICA0/Config_IICA0_user.c#L267-L345)，首先检查 `IICS0 & 0x80`（主机状态），再调用自定义 handler，slave 分支不做任何事。
 
-![IICA0 control-flow and states](docs/iica0-states.svg)
+![IICA0 控制流程与状态机](docs/iica0-states-zh.svg)
 
 ### 5.1 START 已经请求，为什么还要检查 STD0？
 
